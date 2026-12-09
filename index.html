@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ChronoX – Digital Clock</title>
+  <meta name="description" content="ChronoX: digital clock with stopwatch, countdown timer, alarm and world clock.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glow glow-a" aria-hidden="true"></div>
+  <div class="glow glow-b" aria-hidden="true"></div>
+
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Chrono<span>X</span></h1>
+        <p id="greeting" class="greeting">Hello</p>
+      </div>
+      <div class="controls">
+        <span class="status" id="status"><i class="dot" aria-hidden="true"></i> Live</span>
+        <button class="btn ghost" id="formatToggle" type="button" aria-label="Switch between 12-hour and 24-hour format" aria-pressed="false">12H</button>
+        <button class="btn ghost" id="themeToggle" type="button" aria-label="Switch between dark and light theme">☾ Dark</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-label="Current time">
+        <div class="clock" id="clock" role="timer" aria-live="off">
+          <span id="hours">00</span><span class="sep">:</span><span id="minutes">00</span><span class="sep">:</span><span id="seconds">00</span>
+          <span class="meridiem" id="meridiem">AM</span>
+        </div>
+        <p class="weekday" id="weekday">Monday</p>
+        <p class="date" id="date">1 January 2026</p>
+        <p class="tz" id="timezone">Time zone</p>
+      </section>
+
+      <div class="tools">
+        <section class="card" aria-labelledby="swTitle">
+          <h2 id="swTitle">⏱ Stopwatch</h2>
+          <div class="readout" id="swDisplay" aria-live="off">00:00:00.000</div>
+          <div class="row">
+            <button class="btn primary" id="swStart" type="button">▶ Start</button>
+            <button class="btn" id="swPause" type="button" disabled>⏸ Pause</button>
+            <button class="btn" id="swReset" type="button">↺ Reset</button>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="tmTitle">
+          <h2 id="tmTitle">⏳ Countdown timer</h2>
+          <div class="readout" id="tmDisplay">00:00:00</div>
+          <div class="inputs">
+            <label>Hours<input type="number" id="tmH" min="0" max="99" value="0" inputmode="numeric"></label>
+            <label>Minutes<input type="number" id="tmM" min="0" max="59" value="0" inputmode="numeric"></label>
+            <label>Seconds<input type="number" id="tmS" min="0" max="59" value="0" inputmode="numeric"></label>
+          </div>
+          <p class="msg" id="tmMsg" role="status"></p>
+          <div class="row">
+            <button class="btn primary" id="tmStart" type="button">▶ Start</button>
+            <button class="btn" id="tmPause" type="button" disabled>⏸ Pause</button>
+            <button class="btn" id="tmReset" type="button">↺ Reset</button>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="alTitle">
+          <h2 id="alTitle">⏰ Alarm</h2>
+          <div class="readout" id="alDisplay">No alarm set</div>
+          <label class="single">Alarm time<input type="time" id="alTime"></label>
+          <p class="msg" id="alMsg" role="status"></p>
+          <div class="row">
+            <button class="btn primary" id="alSet" type="button">✓ Set alarm</button>
+            <button class="btn" id="alCancel" type="button" disabled>✕ Cancel alarm</button>
+          </div>
+        </section>
+      </div>
+
+      <section aria-labelledby="wcTitle">
+        <h2 class="section-title" id="wcTitle">World clock</h2>
+        <div class="world" id="world"></div>
+      </section>
+    </main>
+
+    <footer class="footer">ChronoX · Built with HTML, CSS and vanilla JavaScript</footer>
+  </div>
+
+  <div class="overlay" id="overlay" hidden>
+    <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="modalTitle" aria-describedby="modalText">
+      <h2 id="modalTitle">Notice</h2>
+      <p id="modalText"></p>
+      <button class="btn primary" id="modalClose" type="button">Dismiss</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
